@@ -1,0 +1,33 @@
+System Architecture
+
+Lead Flow:
+
+1 User submits lead via API.
+2 Conversation session created.
+3 Agent asks scripted questions.
+4 Requirements collected.
+5 Property service checks availability.
+6 Qualification rule applied.
+7 Lead marked Qualified or Not Qualified.
+8 Transcript stored.
+
+Modules:
+
+controllers:
+Conversation logic.
+
+services:
+Property matching logic.
+
+routes:
+API endpoints.
+
+data:
+Transcript storage.
+
+Future Improvements:
+
+MongoDB database
+Real LLM integration
+Twilio voice integration
+Real scraping support

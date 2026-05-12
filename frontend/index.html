@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AI Lead Agent</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f8;
+text-align:center;
+}
+
+.container{
+background:white;
+padding:20px;
+width:400px;
+margin:auto;
+margin-top:50px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input{
+width:90%;
+padding:8px;
+margin:5px;
+}
+
+button{
+padding:10px;
+margin:10px;
+background:#007bff;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+#chat{
+height:200px;
+overflow:auto;
+border:1px solid gray;
+padding:10px;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>AI Lead Qualification Agent</h2>
+
+<h3>Lead Form</h3>
+
+<input id="name" placeholder="Name">
+
+<input id="email" placeholder="Email">
+
+<input id="phone" placeholder="Phone">
+
+<br>
+
+<button onclick="createLead()">Submit Lead</button>
+
+<h3>Chat</h3>
+
+<div id="chat"></div>
+
+<input id="message" placeholder="Type message">
+
+<button onclick="sendMessage()">Send</button>
+
+</div>
+
+<script>
+
+async function createLead(){
+
+const name=document.getElementById("name").value;
+const email=document.getElementById("email").value;
+const phone=document.getElementById("phone").value;
+
+const res=await fetch("/api/lead",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+name,
+email,
+phone
+
+})
+
+});
+
+const data=await res.json();
+
+addChat("Agent",data.nextQuestion);
+
+}
+
+async function sendMessage(){
+
+const message=document.getElementById("message").value;
+
+addChat("You",message);
+
+const res=await fetch("/api/chat",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+
+message
+
+})
+
+});
+
+const data=await res.json();
+
+addChat("Agent",data.agent);
+
+document.getElementById("message").value="";
+
+}
+
+function addChat(sender,text){
+
+const chat=document.getElementById("chat");
+
+chat.innerHTML+=`<p><b>${sender}:</b> ${text}</p>`;
+
+chat.scrollTop=chat.scrollHeight;
+
+}
+
+</script>
+
+</body>
+
+</html>

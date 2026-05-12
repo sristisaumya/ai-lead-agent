@@ -1,0 +1,45 @@
+Integration Notes
+
+Voice Integration:
+
+This assignment uses chat simulation.
+Voice integration can be added using Twilio or VAPI.ai by connecting their webhook to the /api/chat endpoint.
+
+Speech to Text:
+
+If voice is added, audio can be converted using:
+Google Speech API
+Whisper
+Deepgram
+
+Text to Speech:
+
+Agent responses can be converted using:
+Amazon Polly
+Azure Speech
+ElevenLabs
+
+Retry Logic:
+
+If a call fails, system can retry conversation trigger.
+
+Fallback:
+
+Current implementation uses chat as fallback instead of voice.
+
+Property Search Integration:
+
+System queries realtyassistant.in through propertyService.
+Current implementation simulates property counts for assignment demonstration.
+Architecture allows real scraping using axios if extended.
+
+Storage:
+
+Currently transcripts stored in JSON file.
+Production version can use MongoDB.
+
+Future Improvements:
+
+Add real voice integration
+Add database storage
+Add real LLM conversation
